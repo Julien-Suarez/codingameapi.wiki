@@ -116,6 +116,7 @@ $api->cancelTest($test_id)
 
 
 L'appel renvoie NULL en cas d'échec. En cas de succès, il n'y a pas de valeur de retour (chaine de caractères vide `''`)  
+  
 **Attention**: Seuls les tests non commencés peuvent-être annulés. Si l'apprenant à déjà lancé le test, l'API renvoie un message d'erreur (Voir [Gestion des erreurs](#errorHandling)).
 
 <a name="getTestStatus"></a>
