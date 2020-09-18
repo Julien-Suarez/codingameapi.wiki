@@ -89,10 +89,10 @@ $api->createTest($campaign_id, $candidate_email, [$candidate_name, $recruiter_em
 ```
 
 *campaign_id* : id de la campagne  
-*candidate_email* : adresse email de l'apprenant
-*candidate_name* : nom de l'apprenant (optionel)
-*recruiter_email* : adresse email du professeur (optionel)
-*tags* : tags du test, séparés par des virgules (optionel)
+*candidate_email* : adresse email de l'apprenant  
+*candidate_name* : nom de l'apprenant (optionel)  
+*recruiter_email* : adresse email du professeur (optionel)  
+*tags* : tags du test, séparés par des virgules (optionel)  
 *send_invitation_email* : une invitation au test doit-elle être envoyée par mail à l'apprenant ? (optionel, `false` par défaut)
 
 
@@ -115,7 +115,7 @@ $api->cancelTest($test_id)
 *test_id* : id CodinGame du test  
 
 
-L'appel renvoie NULL en cas d'échec. En cas de succès, il n'y a pas de valeur de retour (chaine de caractères vide `''`)
+L'appel renvoie NULL en cas d'échec. En cas de succès, il n'y a pas de valeur de retour (chaine de caractères vide `''`)  
 **Attention**: Seuls les tests non commencés peuvent-être annulés. Si l'apprenant à déjà lancé le test, l'API renvoie un message d'erreur (Voir [Gestion des erreurs](#errorHandling)).
 
 <a name="getTestStatus"></a>
@@ -126,7 +126,7 @@ $api->getTestStatus($test_id)
 ```
 
 *test_id* : id CodinGame du test  
-
+  
 L'appel renvoie toutes les données du test en cas de succès, et NULL en cas d'échec.
 
 ```php
@@ -149,7 +149,7 @@ L'appel renvoie toutes les données du test en cas de succès, et NULL en cas d'
 ### Gestion des erreurs
 
 Tout appel à l'API renvoie NULL en cas d'erreur. 
-
+  
 Dans ce cas, il est possible de récupérer le dernier messge d'erreur renvoyé par le serveur CodinGame via la fonction suivante :
 
 ```php
@@ -161,10 +161,9 @@ Cette fonction renvoie le message d'erreur sous forme de `string`
 <a name="webhook"></a>
 ## Webhook
 
-CodinGame propose pour chaque test un système de callback sous forme de webhook. Ce webhook prend la forme d'un script php qui sera appelé par le serveur de CodinGame dès que l'état d'un test est modifié.
-
-Il présente une alternative à appeler la fonction [getTestStatus](#getTestStatus) manuellement.
-
+CodinGame propose pour chaque test un système de callback sous forme de webhook. Ce webhook prend la forme d'un script php qui sera appelé par le serveur de CodinGame dès que l'état d'un test est modifié.  
+  
+Il présente une alternative à appeler la fonction [getTestStatus](#getTestStatus) manuellement.  
 
 <a name="getWebhook"></a>
 ### Récupération de l'URL du webhook
@@ -182,9 +181,9 @@ Cette fonction renvoie l'URL du webhook actuellement enregistré, ou NULL en cas
 $api->setWebhook($url)
 ```
 
-*url* : URL du webhook
-
-**Attention**: Il ne peut y avoir qu'un seul webhook par compte CodinGame. Si un webhook existe déjà et que cette fonction est appelé, l'ancien webhook est supprimé. Cette fonction renvoie NULL en cas d'erreur.
+*url* : URL du webhook  
+  
+**Attention**: Il ne peut y avoir qu'un seul webhook par compte CodinGame. Si un webhook existe déjà et que cette fonction est appelé, l'ancien webhook est supprimé. Cette fonction renvoie NULL en cas d'erreur.  
 
 <a name="deleteWebhook"></a>
 ### Suppression du webhook
