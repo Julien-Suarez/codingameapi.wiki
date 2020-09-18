@@ -132,19 +132,21 @@ L'appel renvoie toutes les données du test en cas de succès, et NULL en cas d'
 
 ```php
 {
-	status,				// Nouveau status du test - "aborted", "canceled", "completed", "expired", "in progress", "waiting"
-	url,				// URL du rapport
-	report,				// Données du rapport en brut (voir https://www.codingame.com/assessment/api-docs#operation/testStatus sous l'onglet "200 - Return the test status")
-	id,					// ID Codingame du test
-	candidate_name,		// Nom du candidat
-	candidate_email,	// E-mail du candidat
-	tags,				// Tags du test
-	send_time,			// Timestamp de la date d'invitation
-	start_time,			// Timestamp du début du test
-	end_time,			// Timestamp de la fin du test
-	test_url			// URL du test
+	status,             // Nouveau status du test - "aborted", "canceled", "completed", "expired", "in progress", "waiting"
+	url,                // URL du rapport
+	report,             // Données du rapport en brut
+	id,                 // ID Codingame du test
+	candidate_name,     // Nom du candidat
+	candidate_email,    // E-mail du candidat
+	tags,               // Tags du test
+	send_time,          // Timestamp de la date d'invitation
+	start_time,         // Timestamp du début du test
+	end_time,           // Timestamp de la fin du test
+	test_url            // URL du test
 }
 ```
+
+Le format de données brut du rapport est définie dans la [documentation de CodinGame](https://www.codingame.com/assessment/api-docs#operation/testStatus) sous l'onglet "200 - Return the test status".
 
 <a name="errorHandling"></a>
 ### Gestion des erreurs
@@ -200,8 +202,8 @@ Cette fonction supprime le webhook actuellement enregistré. Elle renvoie NULL e
 Dès que l'état d'un test change, l'URL webhook est appelée avec les arguments suivant en corps de requête: 
 
 ```php
-$event = $json->event;	// À priori cette valeur sera toujours "test_status_changed"
-$data = $json->data;	// Les données du test
+$event = $json->event;  // À priori cette valeur sera toujours "test_status_changed"
+$data = $json->data;    // Les données du test
 ```
 
 Les données du test sont les mêmes que celles renvoyées par la fonction [getTestStatus](#getTestStatus).
