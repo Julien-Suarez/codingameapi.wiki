@@ -186,7 +186,7 @@ $api->setWebhook($url)
 
 *url* : URL du webhook  
   
-**Attention**: Il ne peut y avoir qu'un seul webhook par compte CodinGame. Si un webhook existe déjà et que cette fonction est appelé, l'ancien webhook est supprimé. Cette fonction renvoie NULL en cas d'erreur.  
+**Attention**: Il ne peut y avoir qu'un seul webhook par compte CodinGame. Si un webhook existe déjà et que cette fonction est appelée, l'ancien webhook est supprimé. Cette fonction renvoie NULL en cas d'erreur.  
 
 <a name="deleteWebhook"></a>
 ### Suppression du webhook
@@ -202,8 +202,13 @@ Cette fonction supprime le webhook actuellement enregistré. Elle renvoie NULL e
 Dès que l'état d'un test change, l'URL webhook est appelée avec les arguments suivant en corps de requête: 
 
 ```php
+$body = file_get_contents('php://input');
+$json = json_decode($body);
+	
 $event = $json->event;  // À priori cette valeur sera toujours "test_status_changed"
 $data = $json->data;    // Les données du test
 ```
 
-Les données du test sont les mêmes que celles renvoyées par la fonction [getTestStatus](#getTestStatus).
+Les données du test sont les mêmes que celles renvoyées par la fonction [getTestStatus](#getTestStatus).  
+  
+Selon la documentation CodinGame, le webhook doit renvoyer un code HTTP 204 en cas de succès, ou 500 en cas d'erreur.
