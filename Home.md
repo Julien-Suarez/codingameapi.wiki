@@ -106,7 +106,7 @@ L'appel renvoie un object avec la structure suivante, ou NULL en cas d'échec
 ```
 
 <a name="cancelTest"></a>
-### Création d’un test
+### Annulation d’un test
 
 ```php
 $api->cancelTest($test_id)
